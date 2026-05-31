@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storytelling y Reputación de Marca - Victor Jahzeel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #070a13; font-family: 'Urbanist', sans-serif; color: #f5f5f5; padding-bottom: 60px; }
+        
+        /* Controles Globales */
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #0f172a; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(222, 255, 154, 0.1); }
+        .bar-title { font-weight: 600; font-size: 16px; color: #daffde; text-transform: uppercase; letter-spacing: 1px; }
+        .edit-btn { background-color: #deff9a; color: #0b0f19; border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+        .edit-btn:hover { background-color: #ffffff; transform: scale(1.05); }
+        .edit-mode-active { background-color: #ef4444 !important; color: white !important; }
+
+        /* Contenedor de Diapositivas */
+        .presentation-wrapper { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 20px; }
+
+        .slide { 
+            background-color: #000000; 
+            width: 1100px; 
+            height: 620px; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between;
+            padding: 50px 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Capas de Fondo Estilizadas */
+        .slide-intro { background: linear-gradient(rgba(11, 15, 25, 0.85), rgba(2, 6, 23, 0.92)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200') center/cover no-repeat; justify-content: center !important; text-align: center; }
+        .slide-nintendo-mario { background: linear-gradient(to right, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?q=80&w=1200') right center/cover no-repeat; }
+        .slide-nintendo-zelda { background: linear-gradient(to left, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=1200') left center/cover no-repeat; }
+        .slide-intellivision-1 { background: linear-gradient(to right, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1200') right center/cover no-repeat; }
+        .slide-mixed { background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200') center/cover no-repeat; }
+        .slide-hector-1 { background: linear-gradient(to right, rgba(7, 10, 18, 0.95) 50%, rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=1200') right center/cover no-repeat; }
+        .slide-hector-2 { background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?q=80&w=1200') center/cover no-repeat; }
+        
+        /* Fondos Finales */
+        .slide-bg-8 { background: linear-gradient(rgba(11, 15, 25, 0.9), rgba(7, 10, 19, 0.95)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1200') center/cover no-repeat; }
+        .slide-bg-9 { background: linear-gradient(135deg, rgba(9, 13, 22, 0.92) 0%, rgba(30, 27, 75, 0.95) 100%), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200') center/cover no-repeat; }
+        .slide-bg-10 { background: linear-gradient(rgba(5, 8, 15, 0.93), rgba(11, 15, 25, 0.97)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200') center/cover no-repeat; }
+
+        /* Tipografías y Textos */
+        h1 { font-size: 56px; font-weight: 700; line-height: 1.2; color: #ffffff; }
+        h1 span { color: #deff9a; }
+        h2 { font-size: 32px; font-weight: 600; color: #deff9a; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; }
+        h3 { font-size: 18px; color: #daffde; font-weight: 400; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        p { font-size: 16px; line-height: 1.6; color: #cbd5e1; margin-bottom: 15px; }
+        strong { color: #ffffff; font-weight: 600; }
+        
+        .accent-box { background: rgba(222, 255, 154, 0.05); border-left: 4px solid #deff9a; padding: 18px; border-radius: 0 12px 12px 0; margin-top: 12px; }
+        .accent-box-alert { background: rgba(239, 68, 68, 0.05); border-left: 4px solid #ef4444; padding: 18px; border-radius: 0 12px 12px 0; margin-top: 12px; }
+        blockquote { font-style: italic; color: #94a3b8; font-size: 15px; position: relative; padding-left: 5px; }
+
+        /* Layouts de Contenido */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; z-index: 2; }
+        .split-right { grid-template-columns: 1.1fr 0.9fr; }
+        .split-left { grid-template-columns: 1.1fr 0.9fr; } /* Ajustado para dar más espacio a las imágenes de Nintendo */
+        .full-center { max-width: 850px; margin: 0 auto; text-align: center; z-index: 2; }
+
+        /* Clases de Imagen Transparentes y Proporcionales */
+        .slide-inserted-img {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .img-container-fixed {
+            height: 380px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+        
+        .img-container-wide {
+            height: 240px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        /* CORREGIDO: Mosaico para que las 3 imágenes de Nintendo se vean mucho más grandes */
+        .nintendo-mosaic-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            height: 420px; /* Incrementado el espacio total */
+            width: 100%;
+        }
+        .nintendo-card-img {
+            height: 200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+        .nintendo-card-wide {
+            grid-column: span 2; /* La tercera imagen toma todo el ancho inferior para ganar tamaño */
+            height: 190px;
+        }
+
+        .intelli-double-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 380px;
+            justify-content: center;
+        }
+        .intelli-card-img {
+            height: 180px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer de Diapositiva */
+        .slide-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; z-index: 2; }
+        .footer-tag { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Estilos de Edición */
+        [contenteditable="true"] { outline: 2px dashed rgba(222, 255, 154, 0.4); padding: 4px; border-radius: 6px; background: rgba(255,255,255,0.01); }
+        [contenteditable="true"]:focus { outline: 2px solid #deff9a; background: rgba(0,0,0,0.6); }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="bar-title">Presentación de Storytelling Interactiva</div>
+        <button class="edit-btn" id="toggleEdit" onclick="toggleEditing()">
+            <i class="fa-solid fa-pen"></i> <span id="btnText">Modo Editar</span>
+        </button>
+    </div>
+
+    <div class="presentation-wrapper">
+
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <div class="slide slide-intro">
+            <div class="full-center">
+                <h1 id="edit-p1" contenteditable="false"><span>Storytelling</span></h1>
+                <p id="edit-p2" style="font-size: 24px; color: #daffde; margin-top: 10px;" contenteditable="false">Marcas según el storytelling</p>
+                
+                <div style="margin-top: 60px; border-top: 1px solid rgba(222, 255, 154, 0.2); padding-top: 25px;">
+                    <p id="edit-p3" style="font-size: 16px; color: #deff9a; margin-bottom: 5px;" contenteditable="false">Materia: Solucionar para cambiar</p>
+                    <p id="edit-p4" style="font-size: 18px; color: #ffffff; font-weight: 600;" contenteditable="false">Victor Jahzeel Del Ángel Chávez</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 2: NINTENDO 1 -->
+        <div class="slide slide-nintendo-mario">
+            <div class="grid-2 split-right">
+                <div>
+                    <h2><i class="fa-solid fa-square-poll-horizontal" style="color:#ef4444;"></i> Nintendo</h2>
+                    <h3>Promesa e Historia</h3>
+                    <p>En sus plataformas digitales, Nintendo se posiciona como el guardián de la infancia, la diversión sana en familia y la innovación a través de la jugabilidad.</p>
+                    <p>Su narrativa se enfoca en la creatividad, la magia y el diseño de juego por encima de los gráficos hiperrealistas o la potencia técnica.</p>
+                </div>
+                <div>
+                    <h3>Reseñas de la Comunidad</h3>
+                    <div class="accent-box">
+                        <blockquote contenteditable="false">
+                            "Compré la Switch originalmente para mis hijos, pero terminamos jugando toda la familia junta... Esa magia no la encuentras en otras plataformas."
+                        </blockquote>
+                        <span style="font-size:11px; color:#deff9a; display:block; margin-top:5px;">— Reddit (r/NintendoSwitch)</span>
+                    </div>
+                    <div class="accent-box">
+                        <blockquote contenteditable="false">
+                            "Los juegos de Nintendo son caros... pero los compras con la total confianza de que el juego viene completo y pulido desde el primer día."
+                        </blockquote>
+                        <span style="font-size:11px; color:#deff9a; display:block; margin-top:5px;">— Amazon Reseña</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Nintendo &bull; Coherencia Emocional</div>
+                <div class="footer-tag">Diapositiva 2</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: NINTENDO 2 (MOSAICO DE IMÁGENES GRANDES) -->
+        <div class="slide slide-nintendo-zelda">
+            <div class="grid-2 split-left">
+                <!-- CORREGIDO: Contenedor tipo mosaico para maximizar el tamaño visual -->
+                <div class="nintendo-mosaic-box">
+                    <div class="nintendo-card-img">
+                        <img src="nintendo1.png" alt="Nintendo Evidencia 1" class="slide-inserted-img" onerror="this.style.display='none';">
+                    </div>
+                    <div class="nintendo-card-img">
+                        <img src="nintendo2.png" alt="Nintendo Evidencia 2" class="slide-inserted-img" onerror="this.style.display='none';">
+                    </div>
+                    <div class="nintendo-card-img nintendo-card-wide">
+                        <img src="nintendo3.png" alt="Nintendo Evidencia 3" class="slide-inserted-img" onerror="this.style.display='none';">
+                    </div>
+                </div>
+                <div>
+                    <h2>Análisis de Reputación</h2>
+                    <p><strong>¿Los reviews reflejan las historias digitales?</strong> Sí, se alinean de forma casi exacta. Nintendo no vende potencia gráfica; vende "magia" y nostalgia.</p>
+                    <p><strong>¿Refuerzan mi preferencia?</strong> Sí, por completo. Ver que la comunidad defiende y valora la marca por encima de factores como precios altos o hardware limitado me da total confianza en su valor único.</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Nintendo &bull; Validación del Consumidor</div>
+                <div class="footer-tag">Diapositiva 3</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: INTELLIVISION -->
+        <div class="slide slide-intellivision-1">
+            <div class="grid-2 split-right">
+                <div>
+                    <h2>Intellivision Entertainment</h2>
+                    <h3>La Promesa Incumplida</h3>
+                    <p>Se presentaron como los "salvadores del gaming familiar", prometiendo revivir una marca clásica de los 80 con su consola Amico: económica, segura y sin anuncios.</p>
+                    <div class="accent-box-alert">
+                        <blockquote contenteditable="false">
+                            "Aporté dinero en la campaña... Años después el proyecto está estancado. Siento que se aprovecharon de nuestra nostalgia para estafarnos."
+                        </blockquote>
+                        <span style="font-size:11px; color:#ef4444; display:block; margin-top:5px;">— StartEngine Foro</span>
+                    </div>
+                </div>
+                <div class="intelli-double-box">
+                    <div class="intelli-card-img">
+                        <img src="intelli1.png" alt="Intellivision Evidencia 1" class="slide-inserted-img" onerror="this.style.display='none';">
+                    </div>
+                    <div class="intelli-card-img">
+                        <img src="intelli2.png" alt="Intellivision Evidencia 2" class="slide-inserted-img" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Intellivision &bull; Ruptura de Expectativa</div>
+                <div class="footer-tag">Diapositiva 4</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: COMPARATIVA MIXTA -->
+        <div class="slide slide-mixed">
+            <div class="grid-2" style="margin-bottom: 20px;">
+                <div>
+                    <h2>Caso de Éxito vs. Crisis</h2>
+                    <p><strong>Intellivision:</strong> Mi percepción actual es de una marca con gestión deficiente y promesas vacías. Para conectar mejor, necesitarían una narrativa basada en la transparencia radical.</p>
+                </div>
+                <div>
+                    <h2>La Brecha Reputacional</h2>
+                    <p>Las historias que una marca cuenta construyen la expectativa, pero las reseñas de los consumidores dictan la cruda realidad.</p>
+                </div>
+            </div>
+            
+            <div class="img-container-wide">
+                <img src="recurso1.png" alt="Infografía Comparativa de Marcas" class="slide-inserted-img" onerror="this.style.display='none';">
+            </div>
+
+            <div class="slide-footer">
+                <div class="footer-tag">Evaluación de Brecha de Coherencia</div>
+                <div class="footer-tag">Diapositiva 5</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 6: NARRATIVA PROPIA -->
+        <div class="slide slide-hector-1">
+            <div class="grid-2 split-right">
+                <div>
+                    <h2>Calles Vacías, Infancias Encerradas</h2>
+                    <h3>El Escenario y la Cotidianidad</h3>
+                    <p>El reloj marca las seis de la tarde en Cuautitlán Izcalli. Hace unos años, los parques estarían inundados por las risas de los niños. Hoy, el panorama es un silencio sepulcral. Las pocas luminarias parpadean débilmente y las esquinas se llenan de sombras largas.</p>
+                    <p>Dentro de una de las casas, Héctor, de doce años, mira con nostalgia a través de la ventana. Su madre, cerrando el cerrojo de la puerta principal con doble vuelta, le dice de forma firme pero preocupada: <em>"Ya es tarde, hijo, ya no se puede estar afuera..."</em></p>
+                </div>
+                <div>
+                    <div class="img-container-fixed">
+                        <img src="recurso2.png" alt="Héctor mirando por la ventana" class="slide-inserted-img" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Storytelling Propio &bull; El Detalle</div>
+                <div class="footer-tag">Diapositiva 6</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: LA PROBLEMÁTICA CENTRAL -->
+        <div class="slide slide-hector-2">
+            <div class="grid-2">
+                <div>
+                    <h2>La Problemática Central</h2>
+                    <p>El conflicto real en nuestra comunidad es el deterioro de los entornos urbanos y la creciente percepción de inseguridad, lo que ha provocado el <strong>confinamiento forzado de la niñez</strong>.</p>
+                    <p>Las calles han dejado de ser áreas de juego y aprendizaje social para convertirse en zonas de riesgo.</p>
+                </div>
+                <div class="accent-box-alert">
+                    <h3 style="color:#ef4444;"><i class="fa-solid fa-triangle-exclamation"></i> Consecuencia Directa</h3>
+                    <p>Los menores quedan atrapados en el sedentarismo, depending exclusivamente de dispositivos digitales para entretenerse, lo que limita severamente su actividad física, afecta su salud y frena su desarrollo interpersonal.</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Storytelling Propio &bull; El Conflicto</div>
+                <div class="footer-tag">Diapositiva 7</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: LA TRASCENDENCIA -->
+        <div class="slide slide-bg-8">
+            <div>
+                <h2>La Trascendencia</h2>
+                <h3>Causas, Efectos e Involucrados</h3>
+                <p>Esta situación trasciende porque estamos hipotecando el futuro y la salud de las próximas generaciones. Nos afecta a todos de forma directa.</p>
+            </div>
+            <div class="grid-2" style="margin-top: 15px;">
+                <div>
+                    <p><strong>Causas:</strong> Falta de mantenimiento en la infraestructura pública (calles oscuras, parques abandonados) y el aumento delictivo que paraliza a los ciudadanos.</p>
+                    <p><strong>Efectos:</strong> Incremento en los índices de obesidad infantil, ansiedad por el encierro y un preocupante aislamiento social.</p>
+                </div>
+                <div class="accent-box">
+                    <strong>Involucrados para la Solución:</strong>
+                    <p style="font-size:14px; margin-top:5px;">&bull; Autoridades municipales (reparando alumbrado y patrullajes).<br>&bull; Escuelas (promoviendo deporte y salud).<br>&bull; Redes de vecinos organizados para recuperar los espacios.</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Storytelling Propio &bull; Impacto a Futuro</div>
+                <div class="footer-tag">Diapositiva 8</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 9: LA EMOCIÓN -->
+        <div class="slide slide-bg-9">
+            <div class="full-center">
+                <h2>La Emoción: Ruptura de Paradigmas</h2>
+                <p style="font-size: 20px; color: #daffde; font-style: italic; margin-top: 25px; line-height: 1.5;">
+                    "Este relato busca despertar una profunda empatía e indignación. Nos invita a romper el paradigma de que 'es normal que los niños de ahora solo quieran estar pegados a las pantallas'. No es que no quieran salir; es que no pueden hacerlo de forma segura."
+                </p>
+                <p style="margin-top: 25px; font-size: 16px; color: #cbd5e1;">
+                    Un videojuego puede ser una gran herramienta de entretenimiento en el hogar, pero jamás debería ser el sustituto forzado de una carrera al aire libre o de una tarde jugando con amigos en la cuadra. Recuperar la luz de nuestras calles es devolverles a nuestros niños el derecho a volver a ser niños.
+                </p>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Storytelling Propio &bull; Propósito</div>
+                <div class="footer-tag">Diapositiva 9</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 10: CONCLUSIÓN FINAL -->
+        <div class="slide slide-bg-10">
+            <h2>Conclusión y Reflexión Final</h2>
+            <div style="display:flex; flex-direction:column; gap:15px; margin-top:10px;">
+                <p>Como observamos con <strong>Nintendo</strong>, la coherencia narrativa genera una 'armadura' reputacional que permite a la marca prosperar ante limitaciones técnicas. Por el contrario, <strong>Intellivision</strong> demuestra que el storytelling sin un producto real y honesto detrás se percibe como manipulación.</p>
+                
+                <div class="accent-box" style="margin:0;">
+                    <p style="color:#ffffff; margin:0; font-size:15px;">
+                        <strong>Trascendencia Comunitaria:</strong> Al estructurar el relato de Héctor en Cuautitlán Izcalli, transformamos estadísticas municipales frías (luminarias apagadas, índices delictivos) en una urgencia social palpable: el confinamiento forzado de la niñez y sus consecuencias en la salud física y social.
+                    </p>
+                </div>
+                <p>Una narrativa auténtica rompe el paradigma de la indiferencia y tiene el poder de movilizar empatía para exigir cambios que devuelvan a los ciudadanos la libertad que las historias y los gobiernos prometen.</p>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">Paso 5: Cierre del Proyecto</div>
+                <div class="footer-tag">Diapositiva 10</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleEditing() {
+            const btn = document.getElementById('toggleEdit');
+            const btnText = document.getElementById('btnText');
+            const icon = btn.querySelector('i');
+            
+            const editableElements = document.querySelectorAll('h1, h2, h3, p, blockquote, li');
+            const isEditing = editableElements[0].getAttribute('contenteditable') === 'true';
+            
+            editableElements.forEach(el => {
+                if(el.id !== 'toggleEdit') {
+                    el.setAttribute('contenteditable', !isEditing);
+                }
+            });
+            
+            if (isEditing) {
+                btnText.innerText = "Modo Editar";
+                btn.classList.remove('edit-mode-active');
+                icon.className = "fa-solid fa-pen";
+            } else {
+                btnText.innerText = "Fijar Cambios";
+                btn.classList.add('edit-mode-active');
+                icon.className = "fa-solid fa-floppy-disk";
+            }
+        }
+    </script>
+</body>
+</html>
